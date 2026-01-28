@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapoor's Cafe – Electronic City | Desi Punjabi Veg Cafe</title>
+    <meta name="description" content="Kapoor's Cafe Electronic City – authentic Punjabi vegetarian cafe with charpai seating, big portions and Chole Bhature, parathas, lassi and thalis in Neeladri Nagar, Bengaluru.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            color:#2a1b16;
+            line-height:1.6;
+            background:radial-gradient(circle at top left,#fff4e3 0%,#fffaf4 40%,#fff6ec 70%,#ffe3c3 100%);
+        }
+        :root{
+            --saffron:#ffb32a;
+            --deep-red:#8b1a22;
+            --deep-red-soft:#a22a2f;
+            --dark-brown:#2b1510;
+            --cream:#fff8ec;
+            --card:#ffffff;
+            --border-soft:#f0ded0;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 1.25rem;
+        }
+        @media (min-width:1200px){
+            .container{padding:0 2rem;}
+        }
+
+        nav{
+            position:sticky;top:0;z-index:1000;
+            background:rgba(255,248,236,0.98);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid rgba(0,0,0,0.04);
+        }
+        .nav-inner{
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0.75rem 0;
+        }
+        .logo{
+            display:flex;align-items:center;gap:0.7rem;
+            text-decoration:none;color:var(--dark-brown);
+        }
+        .logo-mark{
+            width:40px;height:40px;border-radius:14px;
+            background:radial-gradient(circle at 10% 0%,#ffffff 0%,#ffdca4 20%,#ffb32a 55%,#8b1a22 100%);
+            display:flex;align-items:center;justify-content:center;
+            color:#2b1510;font-size:1.2rem;
+            box-shadow:0 0 16px rgba(139,26,34,0.6);
+        }
+        .logo-text-main{font-size:1.3rem;font-weight:800;letter-spacing:0.5px}
+        .logo-text-sub{
+            font-size:0.7rem;text-transform:uppercase;
+            letter-spacing:1.2px;color:#a95a24;
+        }
+
+        .nav-links{
+            display:flex;list-style:none;gap:1.6rem;
+        }
+        .nav-links a{
+            font-size:0.9rem;text-transform:uppercase;letter-spacing:0.12em;
+            text-decoration:none;color:#5a3321;position:relative;font-weight:600;
+        }
+        .nav-links a::after{
+            content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;
+            background:linear-gradient(90deg,var(--deep-red),var(--saffron));
+            transition:width 0.25s ease;
+        }
+        .nav-links a:hover::after{width:100%}
+
+        .nav-cta{
+            display:flex;align-items:center;gap:0.5rem;
+            font-size:0.85rem;color:#7c4b2e;
+        }
+        .nav-cta i{color:var(--deep-red)}
+
+        .menu-toggle{
+            display:none;
+            flex-direction:column;
+            gap:4px;
+            cursor:pointer;
+        }
+        .menu-toggle span{
+            width:22px;height:2px;background:#2b1510;
+            border-radius:4px;transition:transform 0.25s,opacity 0.25s;
+        }
+
+        @media(max-width:768px){
+            .nav-links,
+            .nav-cta{
+                display:none;
+            }
+
+            .menu-toggle{
+                display:flex;
+            }
+
+            .nav-links{
+                display:flex;
+                flex-direction:column;
+                position:fixed;
+                top:0;
+                left:0;
+                width:100vw;
+                height:100vh;
+                background:#140807;
+                padding:1.25rem 1.25rem 2rem;
+                gap:0;
+                transform:translateY(-100%);
+                opacity:0;
+                pointer-events:none;
+                transition:transform 0.35s,opacity 0.35s;
+                z-index:999;
+            }
+            .nav-links.open{
+                transform:translateY(0);
+                opacity:1;
+                pointer-events:auto;
+            }
+            .nav-links li{width:100%}
+            .nav-links a{
+                color:#fffaf0;
+                padding:0.9rem 0;
+                font-size:1.05rem;
+            }
+            .nav-links a::after{display:none}
+
+            .mobile-menu-header{
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                margin-bottom:1.5rem;
+                padding-bottom:0.75rem;
+                border-bottom:1px solid rgba(255,255,255,0.12);
+            }
+            .mobile-menu-title{
+                font-size:0.8rem;
+                letter-spacing:0.18em;
+                text-transform:uppercase;
+                color:#f8e5c6;
+            }
+            .mobile-menu-close{
+                background:none;
+                border:none;
+                color:#fff9ed;
+                font-size:1.2rem;
+                cursor:pointer;
+            }
+
+            .menu-toggle.open span:nth-child(1){
+                transform:translateY(6px) rotate(45deg);
+            }
+            .menu-toggle.open span:nth-child(2){
+                opacity:0;
+            }
+            .menu-toggle.open span:nth-child(3){
+                transform:translateY(-6px) rotate(-45deg);
+            }
+        }
+
+        .hero{
+            position:relative;
+            padding:3.2rem 0 3.5rem;
+            overflow:hidden;
+        }
+        .hero-grid{
+            display:grid;
+            grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr);
+            gap:2.5rem;align-items:center;
+        }
+        .hero-tag{
+            display:inline-flex;align-items:center;gap:0.35rem;
+            padding:0.2rem 0.75rem;border-radius:999px;
+            border:1px solid rgba(139,26,34,0.3);
+            background:rgba(255,248,236,0.8);
+            color:#7b311e;font-size:0.72rem;
+            text-transform:uppercase;letter-spacing:0.12em;
+            margin-bottom:0.9rem;
+        }
+        .hero-tag span{color:var(--deep-red);font-weight:700}
+        .hero-title{
+            font-size:3rem;line-height:1.05;
+            color:#2a120e;margin-bottom:0.4rem;
+        }
+        .hero-title span{color:var(--deep-red)}
+        .hero-subtitle{
+            font-size:1rem;color:#825234;
+            max-width:540px;margin-bottom:1.4rem;
+        }
+        .hero-pills{
+            display:flex;flex-wrap:wrap;gap:0.6rem;
+            margin-bottom:1.5rem;
+        }
+        .hero-pill{
+            padding:0.35rem 0.75rem;border-radius:999px;
+            background:rgba(255,195,110,0.35);
+            font-size:0.78rem;color:#5b2a18;
+            display:inline-flex;align-items:center;gap:0.4rem;
+        }
+        .hero-pill i{color:var(--deep-red-soft)}
+        .hero-cta-row{
+            display:flex;flex-wrap:wrap;gap:1rem;
+            align-items:center;margin-bottom:1.4rem;
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,#ffb32a 0%,#ff7a29 50%,#e6382f 100%);
+            color:#2b1510;padding:0.9rem 1.7rem;
+            border-radius:999px;border:none;font-weight:700;
+            letter-spacing:0.08em;text-transform:uppercase;
+            cursor:pointer;display:inline-flex;align-items:center;gap:0.6rem;
+            box-shadow:0 14px 28px rgba(139,26,34,0.4);
+            font-size:0.8rem;
+        }
+        .btn-primary i{font-size:1rem}
+        .btn-outline{
+            border-radius:999px;border:1px solid rgba(79,35,23,0.4);
+            background:rgba(255,248,236,0.9);
+            padding:0.8rem 1.4rem;font-size:0.8rem;
+            text-transform:uppercase;letter-spacing:0.09em;
+            display:inline-flex;align-items:center;gap:0.5rem;
+            cursor:pointer;color:#5b3323;text-decoration:none;
+        }
+        .hero-meta{
+            display:flex;flex-wrap:wrap;gap:1.4rem;
+            font-size:0.85rem;color:#7b4d2d;
+        }
+        .hero-meta i{color:var(--deep-red);margin-right:0.3rem}
+        .hero-photo-card{
+            position:relative;border-radius:24px;overflow:hidden;
+            box-shadow:0 18px 40px rgba(0,0,0,0.35);
+            background:#2b1510;
+        }
+        .hero-photo-main{position:relative;height:280px;overflow:hidden;}
+        .hero-photo-main img{
+            width:100%;height:100%;object-fit:cover;display:block;
+        }
+        .hero-photo-strip{
+            display:grid;grid-template-columns:repeat(3,1fr);
+            gap:0.1rem;height:90px;
+        }
+        .hero-photo-strip img{
+            width:100%;height:100%;object-fit:cover;display:block;
+        }
+        .hero-photo-badge{
+            position:absolute;left:1rem;bottom:1rem;
+            background:rgba(12,4,2,0.74);color:#fff8ec;
+            padding:0.6rem 0.8rem;border-radius:16px;
+            font-size:0.8rem;max-width:220px;
+        }
+        .hero-photo-badge strong{
+            display:block;color:#ffcf62;font-size:0.9rem;
+        }
+        .hero-highlight-tag{
+            position:absolute;right:1rem;top:1rem;
+            background:#ffe9b1;color:#7b311e;font-size:0.75rem;
+            padding:0.25rem 0.7rem;border-radius:999px;
+            display:inline-flex;align-items:center;gap:0.35rem;
+            text-transform:uppercase;letter-spacing:0.1em;
+        }
+
+        @media(max-width:900px){
+            .hero-grid{grid-template-columns:1fr}
+            .hero-photo-card{margin-top:1.8rem}
+        }
+        @media(max-width:600px){
+            .hero{padding-top:2.4rem}
+            .hero-title{font-size:2.25rem}
+            .hero-meta{flex-direction:column;gap:0.6rem}
+        }
+
+        .section{padding:3rem 0}
+        @media(max-width:600px){
+            .section{padding:2.4rem 0}
+        }
+        .section-header{text-align:center;margin-bottom:2.1rem}
+        .section-kicker{
+            font-size:0.78rem;letter-spacing:0.18em;
+            text-transform:uppercase;color:#ad5d27;margin-bottom:0.4rem;
+        }
+        .section-title{font-size:2rem;color:#31160f;margin-bottom:0.4rem}
+        .section-title span{color:var(--deep-red)}
+        .section-subtitle{
+            font-size:0.95rem;color:#7f5639;
+            max-width:520px;margin:0 auto;
+        }
+
+        .signature{background:#fff8ec}
+        .signature-grid{
+            display:grid;
+            grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+            gap:2.5rem;align-items:flex-start;
+        }
+        .dish-list{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+            gap:1.5rem;
+        }
+        .dish-card{
+            background:#ffffff;border-radius:16px;
+            padding:1rem 1rem 1.1rem;
+            box-shadow:0 10px 24px rgba(0,0,0,0.06);
+            border:1px solid var(--border-soft);
+            position:relative;overflow:hidden;
+        }
+        .dish-card::before{
+            content:"";position:absolute;top:-28%;right:-28%;
+            width:120px;height:120px;
+            background:radial-gradient(circle,rgba(255,179,42,0.25) 0,transparent 60%);
+        }
+        .dish-tag{
+            font-size:0.7rem;text-transform:uppercase;
+            letter-spacing:0.12em;color:#c66621;margin-bottom:0.25rem;
+        }
+        .dish-name{
+            font-size:1rem;font-weight:700;color:#2b1510;
+            margin-bottom:0.25rem;
+        }
+        .dish-notes{font-size:0.88rem;color:#7b4d2d;margin-bottom:0.3rem}
+        .dish-meta{font-size:0.8rem;color:#9b6b3f}
+        .dish-meta span{margin-right:0.5rem}
+
+        .menu-side{
+            background:#2b1510;border-radius:20px;
+            padding:1.6rem 1.5rem;color:#ffe7c7;
+            box-shadow:0 16px 40px rgba(0,0,0,0.45);
+            position:sticky;top:5rem;
+        }
+        .menu-side h3{font-size:1.05rem;margin-bottom:0.3rem}
+        .menu-side p{font-size:0.9rem;color:#f6e1c4;margin-bottom:0.7rem}
+        .menu-pills{
+            display:flex;flex-wrap:wrap;gap:0.4rem;
+            margin:0.6rem 0 1rem;
+        }
+        .menu-pill{
+            font-size:0.78rem;padding:0.28rem 0.65rem;
+            border-radius:999px;border:1px solid rgba(255,231,186,0.35);
+            color:#fce9c0;
+        }
+
+        @media(max-width:900px){
+            .signature-grid{grid-template-columns:1fr}
+            .menu-side{
+                position:static;
+                margin-top:0.8rem;
+            }
+        }
+
+        .story{
+            background:radial-gradient(circle at top,#ffe6c9 0%,#fff8ec 40%,#fffef9 100%);
+        }
+        .story-layout{
+            display:grid;
+            grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr);
+            gap:2.5rem;align-items:flex-start;
+        }
+        .story-timeline{
+            border-left:2px dashed rgba(163,104,46,0.45);
+            padding-left:1.3rem;margin-top:0.6rem;
+        }
+        .story-item{position:relative;margin-bottom:1.2rem}
+        .story-dot{
+            position:absolute;left:-1.65rem;top:0.2rem;
+            width:10px;height:10px;border-radius:50%;
+            background:var(--deep-red-soft);
+            box-shadow:0 0 0 4px rgba(255,176,77,0.3);
+        }
+        .story-label{
+            font-size:0.75rem;text-transform:uppercase;
+            letter-spacing:0.14em;color:#a35d2f;margin-bottom:0.1rem;
+        }
+        .story-title{
+            font-size:0.98rem;font-weight:700;color:#3b1f13;
+            margin-bottom:0.15rem;
+        }
+        .story-text{font-size:0.9rem;color:#7f5639}
+
+        .vibe-card{
+            border-radius:22px;background:#2b1510;
+            padding:1.7rem 1.5rem;color:#ffe7c7;
+            box-shadow:0 16px 40px rgba(0,0,0,0.45);
+        }
+        .vibe-tag{
+            font-size:0.75rem;text-transform:uppercase;
+            letter-spacing:0.16em;color:#ffcf62;margin-bottom:0.4rem;
+        }
+        .vibe-title{font-size:1.15rem;margin-bottom:0.7rem}
+        .vibe-points{list-style:none;font-size:0.9rem;color:#f6e1c4}
+        .vibe-points li{margin-bottom:0.4rem}
+        .vibe-points i{color:#ffcf62;margin-right:0.4rem}
+
+        @media(max-width:900px){
+            .story-layout{grid-template-columns:1fr}
+            .story-timeline{order:2}
+            .vibe-card{order:1}
+        }
+
+        .gallery{background:#fffef9}
+        .gallery-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+            gap:1.5rem;
+        }
+        .gallery-item{
+            position:relative;height:200px;
+            border-radius:18px;overflow:hidden;
+            box-shadow:0 12px 28px rgba(0,0,0,0.18);
+        }
+        .gallery-item img{
+            width:100%;height:100%;object-fit:cover;
+            transition:transform 0.35s ease;
+        }
+        .gallery-caption{
+            position:absolute;left:0.7rem;bottom:0.7rem;
+            background:rgba(0,0,0,0.65);color:#fffef8;
+            font-size:0.8rem;padding:0.35rem 0.6rem;
+            border-radius:999px;
+        }
+        .gallery-item:hover img{transform:scale(1.06)}
+
+        .reviews{background:#2b1510;color:#ffe7c7}
+        .reviews .section-title{color:#ffe7c7}
+        .reviews .section-subtitle{color:#f5d9b2}
+        .reviews-inner{max-width:900px;margin:0 auto}
+        .rating-panel{
+            text-align:center;
+            background:radial-gradient(circle at top,#ffe6b6 0%,#ffb32a 40%,#e26b22 80%);
+            color:#3b1f13;padding:2.1rem 1.5rem;
+            border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,0.75);
+            margin-bottom:2.3rem;
+        }
+        .rating-panel .stars{
+            margin:0.15rem 0 0.5rem;color:#7c3e18;
+            font-size:1.6rem;
+        }
+        .rating-score{font-size:2.2rem;font-weight:800}
+        .rating-note{font-size:0.9rem;margin-top:0.3rem}
+        .review-grid{display:grid;gap:1.4rem}
+        .review-card{
+            background:#1a0b07;border-radius:16px;
+            padding:1.2rem 1.2rem;border-left:3px solid #ffb32a;
+            box-shadow:0 12px 34px rgba(0,0,0,0.9);
+        }
+        .review-name{font-size:0.9rem;font-weight:700;margin-bottom:0.1rem}
+        .review-meta{font-size:0.78rem;color:#f1cfa0;margin-bottom:0.3rem}
+        .review-text{font-size:0.88rem;color:#ffe7c7}
+        .review-stars{color:#fdd835;font-size:0.75rem;margin-bottom:0.2rem}
+
+        .contact{background:#2b1510;color:#ffe7c7}
+        .contact .section-title{color:#ffe7c7}
+        .contact .section-subtitle{color:#f5d9b2}
+        .contact-grid{
+            display:grid;
+            grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+            gap:2.6rem;align-items:flex-start;
+        }
+        .contact-info{display:flex;flex-direction:column;gap:1.6rem}
+        .info-row{display:flex;gap:0.9rem}
+        .info-icon{font-size:1.2rem;color:#ffcf62;margin-top:0.1rem}
+        .info-label{
+            font-size:0.8rem;text-transform:uppercase;
+            letter-spacing:0.16em;color:#f1cfa0;margin-bottom:0.2rem;
+        }
+        .info-main{font-size:0.95rem;color:#ffe7c7}
+        .info-main a{color:#ffcf62;text-decoration:none}
+        .info-main a:hover{color:#ffffff}
+        .info-sub{font-size:0.85rem;color:#f5d9b2}
+        .map-shell{
+            margin-top:0.7rem;border-radius:14px;
+            overflow:hidden;border:1px solid #3c1f13;height:230px;
+        }
+        .map-shell iframe{width:100%;height:100%;border:0}
+
+        .reservation-card{
+            background:#1a0b07;border-radius:18px;
+            padding:1.7rem 1.5rem;border:1px solid #3c1f13;
+            box-shadow:0 16px 40px rgba(0,0,0,0.9);
+        }
+        .reservation-card h3{font-size:1.05rem;margin-bottom:0.5rem}
+        .reservation-card p{font-size:0.88rem;color:#f1cfa0;margin-bottom:0.9rem}
+        .form-row{
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:0.7rem;
+        }
+        .form-group{margin-bottom:0.8rem}
+        .form-group label{
+            display:block;font-size:0.8rem;
+            color:#f5d9b2;margin-bottom:0.25rem;
+        }
+        .form-group input,.form-group select,.form-group textarea{
+            width:100%;padding:0.6rem 0.65rem;border-radius:6px;
+            border:1px solid #4f2614;background:#120705;
+            color:#ffe7c7;font-size:0.88rem;font-family:inherit;
+        }
+        .form-group input::placeholder,.form-group textarea::placeholder{
+            color:#a88a69;
+        }
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+            outline:none;border-color:#ffb32a;background:#190906;
+        }
+        .note{font-size:0.78rem;color:#f1cfa0;margin-top:0.35rem}
+
+        @media(max-width:900px){
+            .contact-grid{grid-template-columns:1fr}
+            .map-shell{height:220px}
+        }
+        @media(max-width:600px){
+            .info-row{align-items:flex-start}
+            .form-row{grid-template-columns:1fr}
+        }
+
+        footer{
+            background:#1a0b07;color:#f1cfa0;
+            text-align:center;padding:1.3rem 1rem;font-size:0.8rem;
+        }
+
+        .fade-up{
+            opacity:0;transform:translateY(14px);
+            transition:opacity 0.6s,transform 0.6s;
+        }
+        .fade-up.visible{
+            opacity:1;transform:translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <div class="logo-mark"><i class="fas fa-mug-hot"></i></div>
+                <div>
+                    <div class="logo-text-main">Kapoor's Cafe</div>
+                    <div class="logo-text-sub">Electronic City · Pure Veg Punjabi</div>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <div class="mobile-menu-header">
+                    <span class="mobile-menu-title">Menu</span>
+                    <button class="mobile-menu-close" type="button" id="menuCloseBtn" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#signature">Favourites</a></li>
+                <li><a href="#story">Experience</a></li>
+                <li><a href="#gallery">Photos</a></li>
+                <li><a href="#contact">Visit / Reserve</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <i class="fas fa-star"></i> Big portions · Desi Punjabi comfort
+            </div>
+
+            <div class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content fade-up">
+                <div class="hero-tag">
+                    <i class="fas fa-location-dot"></i> Neeladri Nagar · <span>Electronic City</span>
+                </div>
+                <h1 class="hero-title">
+                    The OG of <span>desi Punjabi</span> veg cafe in E‑City.
+                </h1>
+                <p class="hero-subtitle">
+                    Charpai seating, steel thalis and soul‑satisfying North Indian food –
+                    from Chole Bhature & parathas to matka lassi – right in the heart of Electronic City.
+                </p>
+
+                <div class="hero-pills">
+                    <div class="hero-pill"><i class="fas fa-leaf"></i> Pure vegetarian Punjabi cafe</div>
+                    <div class="hero-pill"><i class="fas fa-bed"></i> Dhaba‑style charpai seating</div>
+                    <div class="hero-pill"><i class="fas fa-bread-slice"></i> Parathas, thalis & Punjabi breakfast</div>
+                    <div class="hero-pill"><i class="fas fa-ice-cream"></i> Lassi, chaas & Indian desserts</div>
+                </div>
+
+                <div class="hero-cta-row">
+                    <button class="btn-primary" type="button" onclick="scrollToReservation()">
+                        <i class="fas fa-utensils"></i> Reserve a Table
+                    </button>
+                    <a href="#signature" class="btn-outline">
+                        <i class="fas fa-book-open"></i> View Signature Plates
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div><i class="fas fa-clock"></i>Breakfast, lunch & dinner with generous portions and combos.</div>
+                    <div><i class="fas fa-star-half-alt"></i>Known for Chole Bhature, parathas, lassi & thalis.</div>
+                </div>
+            </div>
+
+            <aside class="hero-photo-card fade-up">
+                <div class="hero-photo-main">
+                    <img src="https://images.pexels.com/photos/3756523/pexels-photo-3756523.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Punjabi thali with curries and breads">
+                    <div class="hero-photo-badge">
+                        <strong>Chole Bhature · Parathas · Thali</strong>
+                        Big, hearty plates that feel like a trip to a Punjab dhaba – without leaving Electronic City.
+                    </div>
+                    <div class="hero-highlight-tag">
+                        <i class="fas fa-crown"></i> Signature Punjabi Cafe
+                    </div>
+                </div>
+                <div class="hero-photo-strip">
+                    <img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Stuffed parathas with butter">
+                    <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Matka lassi and drinks">
+                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Restaurant seating with rustic decor">
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section signature" id="signature">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-kicker">On the table</div>
+                <h2 class="section-title">Signature <span>Favourites</span></h2>
+                <p class="section-subtitle">
+                    Comfort‑heavy Punjabi flavours – parathas, thalis, matka drinks and more, designed for both quick bites and long, lazy catch‑ups.
+                </p>
+            </div>
+
+            <div class="signature-grid">
+                <div class="dish-list fade-up">
+                    <article class="dish-card">
+                        <div class="dish-tag">All‑time favourite</div>
+                        <h3 class="dish-name">Chole Bhature</h3>
+                        <p class="dish-notes">
+                            Fluffy, golden bhature with slow‑cooked chole, pickle and salad – the classic that many guests come back for.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Great with: Masala chaas or sweet lassi</span>
+                        </div>
+                    </article>
+
+                    <article class="dish-card">
+                        <div class="dish-tag">Punjabi breakfast</div>
+                        <h3 class="dish-name">Aloo & Paneer Parathas</h3>
+                        <p class="dish-notes">
+                            Ghee‑topped stuffed parathas served with curd, pickle and white butter – perfect for heavy breakfast or early lunch.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Try: Aloo‑pyaz and gobi paratha variants</span>
+                        </div>
+                    </article>
+
+                    <article class="dish-card">
+                        <div class="dish-tag">Thali time</div>
+                        <h3 class="dish-name">Punjabi Thalis & Combos</h3>
+                        <p class="dish-notes">
+                            Dal, sabzi, roti, rice, salad and more in big‑hearted thalis that feel like a sit‑down at a North Indian home.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Ideal for: Office lunches & family dinners</span>
+                        </div>
+                    </article>
+
+                    <article class="dish-card">
+                        <div class="dish-tag">Matke di drinks</div>
+                        <h3 class="dish-name">Lassi, Chaas & Coolers</h3>
+                        <p class="dish-notes">
+                            Thick lassis, chaas and matka‑served coolers to go with heavy plates – from sweet to masala to seasonal picks.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Popular: Mango lassi & masala chaas</span>
+                        </div>
+                    </article>
+
+                    <article class="dish-card">
+                        <div class="dish-tag">Masti starters</div>
+                        <h3 class="dish-name">Fries, Rolls & Snacks</h3>
+                        <p class="dish-notes">
+                            Fries, tikkas and small bites that pair with long conversations and sharing plates across the table.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Perfect for: Groups & casual evenings</span>
+                        </div>
+                    </article>
+
+                    <article class="dish-card">
+                        <div class="dish-tag">Meetha ending</div>
+                        <h3 class="dish-name">Rabri, Gulab Jamun & More</h3>
+                        <p class="dish-notes">
+                            Old‑school Indian desserts to wrap things up – from rabri and gulab jamun to puddings and seasonal specials.
+                        </p>
+                        <div class="dish-meta">
+                            <span>Best enjoyed fresh from the kitchen</span>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="menu-side fade-up">
+                    <h3>Explore the full menu</h3>
+                    <p>
+                        Sections include North Indian mains, breads, dal, desserts, Punjabi breakfast, thalis, masti starters and Matke Di Drinks – there’s something for everyone at the table.
+                    </p>
+                    <div class="menu-pills">
+                        <span class="menu-pill">North Indian mains</span>
+                        <span class="menu-pill">Parathas & breads</span>
+                        <span class="menu-pill">Punjabi breakfast</span>
+                        <span class="menu-pill">Thalis & combos</span>
+                        <span class="menu-pill">Matke di drinks</span>
+                        <span class="menu-pill">Desserts</span>
+                    </div>
+                    <p>
+                        To see the latest items and pricing, check your favourite food delivery app
+                        or call the cafe before you head out.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section story" id="story">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-kicker">The experience</div>
+                <h2 class="section-title">More than just <span>food</span></h2>
+                <p class="section-subtitle">
+                    Guests talk about the ambience almost as much as the food – charpai seating, rustic props and a space that feels like a Punjabi dhaba with Bengaluru comfort.
+                </p>
+            </div>
+
+            <div class="story-layout">
+                <div class="story-timeline fade-up">
+                    <div class="story-item">
+                        <div class="story-dot"></div>
+                        <div class="story-label">Ambience</div>
+                        <div class="story-title">Dhaba vibes, city convenience</div>
+                        <p class="story-text">
+                            Wheel‑style seats, charpai setups and bright colours give the place an energetic, photo‑friendly vibe while still being family‑friendly.
+                        </p>
+                    </div>
+
+                    <div class="story-item">
+                        <div class="story-dot"></div>
+                        <div class="story-label">Food philosophy</div>
+                        <div class="story-title">Pure veg, generous servings</div>
+                        <p class="story-text">
+                            The cafe focuses on hearty vegetarian dishes with Punjabi‑style taste and portion sizes that leave people satisfied.
+                        </p>
+                    </div>
+
+                    <div class="story-item">
+                        <div class="story-dot"></div>
+                        <div class="story-label">Occasions</div>
+                        <div class="story-title">Breakfast to late dinners</div>
+                        <p class="story-text">
+                            From early paratha breakfasts to relaxed dinners with friends or family, the setup works well for groups and casual celebrations.
+                        </p>
+                    </div>
+
+                    <div class="story-item">
+                        <div class="story-dot"></div>
+                        <div class="story-label">Regulars</div>
+                        <div class="story-title">A go‑to in Electronic City</div>
+                        <p class="story-text">
+                            Over time, Kapoor’s Cafe has become a familiar spot for local residents, office teams, students and weekend visitors in Electronic City.
+                        </p>
+                    </div>
+                </div>
+
+                <aside class="vibe-card fade-up">
+                    <div class="vibe-tag">What guests love</div>
+                    <h3 class="vibe-title">“Feels like North India in Electronic City.”</h3>
+                    <ul class="vibe-points">
+                        <li><i class="fas fa-check"></i> Pure vegetarian Punjabi‑heavy menu with big, flavorful plates.</li>
+                        <li><i class="fas fa-check"></i> Seating that ranges from charpai‑inspired cots to regular tables.</li>
+                        <li><i class="fas fa-check"></i> Value‑for‑money combos, especially if you’re sharing dishes.</li>
+                        <li><i class="fas fa-check"></i> Good for families, office teams, college groups and weekend outings.</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-kicker">See the plates</div>
+                <h2 class="section-title">Photos & <span>vibes</span></h2>
+                <p class="section-subtitle">
+                    A peek into the kind of meals and mood you can expect – from stuffed parathas and thalis to lassi in matkas and dessert‑heavy tables.
+                </p>
+            </div>
+
+            <div class="gallery-grid fade-up">
+                <article class="gallery-item">
+                    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Indian thali with curries and bread">
+                    <div class="gallery-caption">Heavy Punjabi thalis for serious appetites</div>
+                </article>
+                <article class="gallery-item">
+                    <img src="https://images.pexels.com/photos/5908244/pexels-photo-5908244.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Charpai style restaurant seating">
+                    <div class="gallery-caption">Charpai‑inspired seats & bright decor</div>
+                </article>
+                <article class="gallery-item">
+                    <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Glasses of lassi and chaas">
+                    <div class="gallery-caption">Matka lassi and masala chaas to cool things down</div>
+                </article>
+                <article class="gallery-item">
+                    <img src="https://images.pexels.com/photos/461142/pexels-photo-461142.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Gulab jamun dessert">
+                    <div class="gallery-caption">Rabri, gulab jamun & more for a sweet finish</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reviews">
+        <div class="container reviews-inner">
+            <div class="section-header fade-up">
+                <div class="section-kicker">What people say</div>
+                <h2 class="section-title">Loved by <span>regulars</span></h2>
+                <p class="section-subtitle">
+                    With thousands of orders and many reviews across platforms, the cafe holds a solid rating for food, quantity and overall experience.
+                </p>
+            </div>
+
+            <div class="rating-panel fade-up">
+                <div>Average rating around</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="rating-score">4.2 / 5</div>
+                <div class="rating-note">
+                    A well‑liked Punjabi veg cafe in Electronic City for taste, portions and vibe.
+                </div>
+            </div>
+
+            <div class="review-grid fade-up">
+                <article class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-name">Paratha breakfast guest</div>
+                    <div class="review-meta">Sample feedback</div>
+                    <p class="review-text">
+                        “Huge variety of Punjabi breakfast items, tasty Aloo & Paneer parathas and chaas. Ambience feels like North India, perfect for heavy brunches.”
+                    </p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="review-name">Family dinner</div>
+                    <div class="review-meta">Sample feedback</div>
+                    <p class="review-text">
+                        “Pure veg, big portions, plenty of options for elders and kids. Thalis and combos are good value and the staff is helpful even when the place is busy.”
+                    </p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="review-name">Office crowd</div>
+                    <div class="review-meta">Sample feedback</div>
+                    <p class="review-text">
+                        “Often used by office teams nearby for lunch and after‑work meals – expect a buzzing vibe, generous curries and classic North Indian comfort plates.”
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-kicker">Visit us</div>
+                <h2 class="section-title">Find your <span>charpai</span></h2>
+                <p class="section-subtitle">
+                    Drop in for a spontaneous meal or send a quick message to reserve for groups – especially on weekends and holidays when the cafe gets busy.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <div class="info-label">Address</div>
+                            <div class="info-main">
+                                Kapoor's Cafe – Electronic City<br>
+                                Neeladri Nagar, Electronic City,<br>
+                                Bengaluru, Karnataka.
+                            </div>
+                            <div class="info-sub">
+                                Exact directions and parking details are available on maps and food apps.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="info-label">Timings</div>
+                            <div class="info-main">
+                                Typically open across breakfast, lunch and dinner hours; timings may vary slightly by day.
+                            </div>
+                            <div class="info-sub">
+                                Check your favourite food app or call the outlet for today's opening and last‑order time.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="info-label">Contact & orders</div>
+                            <div class="info-main">
+                                Phone and online ordering are visible on leading delivery and map platforms.
+                            </div>
+                            <div class="info-sub">
+                                Search “Kapoor's Cafe Electronic City” to see live menu, offers and contact details.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-shell">
+                        <!-- Replace src with exact Google Maps embed URL for Kapoor's Cafe Electronic City -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.03!2d77.6446!3d12.8415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sKapoor%27s%20Cafe%20Electronic%20City!5e0!3m2!1sen!2sin!4v1700000000000"
+                            loading="lazy"
+                            allowfullscreen=""
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <aside class="reservation-card fade-up" id="reservation">
+                    <h3>Reserve for your next meal</h3>
+                    <p>
+                        Planning a weekend brunch, team lunch or family dinner? Share your details so you can quickly create a reservation message for the cafe.
+                    </p>
+                    <form onsubmit="handleReservation(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rName">Name</label>
+                                <input type="text" id="rName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rPhone">Phone</label>
+                                <input type="tel" id="rPhone" placeholder="10‑digit mobile" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rPeople">Guests</label>
+                                <select id="rPeople" required>
+                                    <option value="">Select</option>
+                                    <option>2</option>
+                                    <option>3–4</option>
+                                    <option>5–7</option>
+                                    <option>8–10</option>
+                                    <option>More than 10</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rDate">Date</label>
+                                <input type="date" id="rDate" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rTime">Preferred time</label>
+                                <input type="time" id="rTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rOccasion">Occasion (optional)</label>
+                                <input type="text" id="rOccasion" placeholder="Eg. birthday, team lunch, family dinner">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="rNotes">Special requests (optional)</label>
+                            <textarea id="rNotes" rows="3" placeholder="Eg. outdoor preference, high chair, no onion/garlic, etc."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Create WhatsApp Message
+                        </button>
+                        <p class="note">
+                            This opens WhatsApp with a pre‑filled reservation message. Replace the number with the cafe’s official WhatsApp / contact before using it live.
+                        </p>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Kapoor's Cafe – Electronic City, Bengaluru · Pure Veg Punjabi Cafe · © <span id="year"></span>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const menuCloseBtn = document.getElementById('menuCloseBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        function closeMobileMenu(){
+            navLinks.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-label','Open menu');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open');
+            menuToggle.setAttribute(
+                'aria-label',
+                menuToggle.classList.contains('open') ? 'Close menu' : 'Open menu'
+            );
+        });
+
+        menuCloseBtn.addEventListener('click', closeMobileMenu);
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    closeMobileMenu();
+                }
+            });
+        });
+
+        function scrollToReservation(){
+            const el=document.getElementById('reservation');
+            if(el) el.scrollIntoView({behavior:'smooth'});
+        }
+
+        function handleReservation(event){
+            event.preventDefault();
+            const name=document.getElementById('rName').value.trim();
+            const phone=document.getElementById('rPhone').value.trim();
+            const people=document.getElementById('rPeople').value;
+            const date=document.getElementById('rDate').value;
+            const time=document.getElementById('rTime').value;
+            const occ=document.getElementById('rOccasion').value.trim();
+            const notes=document.getElementById('rNotes').value.trim();
+
+            if(!name||!phone||!people||!date||!time){
+                alert('Please fill in name, phone, guests, date and time.');
+                return;
+            }
+
+            let text=
+                'Hi Kapoor\\\'s Cafe Electronic City,%0A%0AI would like to make a table reservation.%0A%0A'+
+                'Name: '+encodeURIComponent(name)+'%0A'+
+                'Mobile: '+encodeURIComponent(phone)+'%0A'+
+                'Guests: '+encodeURIComponent(people)+'%0A'+
+                'Date: '+encodeURIComponent(date)+'%0A'+
+                'Preferred Time: '+encodeURIComponent(time);
+
+            if(occ){text+='%0AOccasion: '+encodeURIComponent(occ);}
+            if(notes){text+='%0ASpecial Requests: '+encodeURIComponent(notes);}
+            text+='%0A%0APlease confirm if this slot and table is available.';
+
+            const placeholderNumber='919364151457'; // change to actual cafe WhatsApp number
+            const waUrl='https://wa.me/'+placeholderNumber+'?text='+text;
+            window.open(waUrl,'_blank');
+        }
+
+        const observer=new IntersectionObserver(
+            entries=>{
+                entries.forEach(entry=>{
+                    if(entry.isIntersecting){
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {threshold:0.16}
+        );
+        document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+        document.getElementById('year').textContent=new Date().getFullYear();
+    </script>
+</body>
+</html>
